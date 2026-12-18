@@ -46,6 +46,7 @@ mvn -B verify
 ```
 
 Эхний шалгалтын үр дүн:
+
 - Checkstyle: 0 violations
 - Tests run: 4
 - JaCoCo: All coverage checks have been met
@@ -104,7 +105,64 @@ remote: - Changes must be made through a pull request.
 
 AI code review-ийн тэмдэглэл: `review-ai.md`
 
-## 6. Ажлын урсгал
+## 6. PR #2 — Хувь тооцох үйлдэл
+
+**Pull Request:** [PR #2: Хувь тооцох үйлдэл нэмэх](https://github.com/tungaa0111/lab15/pull/2)
+
+`feature/percent` branch дээр `percentOf()` метод болон түүнд зориулсан unit test-үүдийг нэмсэн.
+
+### Checkstyle-ийн эхний шалгалт
+
+Эхний хувилбарт зориуд кодын хэв маягийн алдаа оруулсан.
+
+- MethodName: 1 зөрчил
+- NeedBraces: 1 зөрчил
+- WhitespaceAround: 4 зөрчил
+- Нийт: 6 зөрчил
+- Үр дүн: BUILD FAILURE
+
+Нотолгоо: `results/pr2-1-checkstyle.txt`
+
+### Checkstyle засварласны дараах шалгалт
+
+Кодын хэв маягийн зөрчлүүдийг засаж, тест нэмэхээс өмнө дахин шалгасан.
+
+- Checkstyle: 0 violations
+- Tests run: 10
+- JaCoCo line coverage: 0.70 буюу 70%
+- Шаардлага: 80%
+- Үр дүн: BUILD FAILURE
+
+JaCoCo-ийн хамралт 80%-д хүрээгүй тул шалгалт амжилтгүй болсон.
+
+Нотолгоо: `results/pr2-2-coverage.txt`
+
+### Тест нэмсний дараах шалгалт
+
+`percentOf()` методын үндсэн тооцоолол, бутархай харьцаа болон хуваагч 0 байх нөхцөлийг шалгах 3 тест нэмсэн.
+
+- Checkstyle: 0 violations
+- Tests run: 13
+- Failures: 0
+- Errors: 0
+- JaCoCo: All coverage checks have been met
+- BUILD SUCCESS
+- GitHub Actions `build`: Succeeded
+
+Нотолгоо: `results/pr2-3-green.txt`
+
+### Code Review
+
+Хоёр inline comment үлдээж, тус бүрд нь хариу бичсэн.
+
+1. Хуваагч 0 үед 0 буцаах нөхцөлийг шаардлагатай нийцэж байгаа эсэхээр шалгасан.
+2. Сөрөг тооны оролтод зориулсан нэмэлт тест оруулах саналыг тэмдэглэсэн.
+
+Хоёр conversation-ийг Resolve хийсэн. Solo ажилласан тул Approval өгөөгүй.
+
+PR #2 амжилттай merge хийгдсэн.
+
+## 7. Ажлын урсгал
 
 Энэ лабораторийн ажлаар дараах Git workflow ашигласан.
 
@@ -126,6 +184,6 @@ CI Check
 Merge
 ```
 
-## 7. Дүгнэлт
+## 8. Дүгнэлт
 
-Энэ лабораторийн ажлаар Git branch болон Pull Request ашиглан хөгжүүлэлтийн ажлыг зохион байгуулж сурсан. Main branch руу шууд push хийхийг GitHub Ruleset хориглож байгааг туршиж баталгаажуулсан. PR #1 дээр multiply болон divide үйлдлүүдийг нэмсэн. Unit test-үүдээр эерэг, сөрөг, тэг болон хуваалтын тохиолдлуудыг шалгасан. Code Review хийхэд Integer overflow-той холбоотой хоёр онцгой тохиолдол илэрсэн. CI шалгалт нь кодын хэв маяг, тест болон хамралтыг автоматаар шалгаж байгааг харуулсан. Цаашид энэ workflow-ийг бусад програм хангамжийн төслүүдэд ашиглах боломжтой.
+Энэ лабораторийн ажлаар Git branch болон Pull Request ашиглан хөгжүүлэлтийн ажлыг зохион байгуулж сурсан. Main branch руу шууд push хийхийг GitHub Ruleset хориглож байгааг туршиж баталгаажуулсан. PR #1 дээр multiply болон divide үйлдлүүдийг нэмсэн. PR #2 дээр percentOf() методыг хэрэгжүүлж, эхлээд зориудын Checkstyle алдаа, дараа нь JaCoCo coverage-ийн шаардлага хангаагүй нөхцөлийг шалгасан. Нэмэлт тестүүд бичсэний дараа нийт 13 тест амжилттай ажиллаж, CI шалгалт BUILD SUCCESS болсон. Хоёр Pull Request дээр Code Review хийж, inline comment болон хариултуудыг ашигласан. Эцэст нь хоёр PR-ийг main branch руу амжилттай merge хийж, Git workflow болон CI-ийн ач холбогдлыг ойлгож авсан.
